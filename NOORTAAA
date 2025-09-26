@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Freakyy Nooraa 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #ffe6f2;
+      color: #d63384;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      font-family: 'Pacifico', cursive;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 0.5em;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 0 auto 2em;
+      line-height: 1.6em;
+    }
+
+    .hello-kitty {
+      width: 150px;
+      animation: float 4s ease-in-out infinite;
+      margin: 0 auto 30px;
+      display: block;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    #countdown {
+      font-size: 1.5em;
+      color: #ff1493;
+    }
+
+    /* Music Control Button */
+    #music-control {
+      background-color: #ffb6c1;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #music-control:hover {
+      background-color: #ff69b4;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hello Kitty Image -->
+  <img class="hello-kitty" src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_Kitty_character_portrait.png" alt="Hello Kitty">
+
+  <h1>Hey, My Freakyy Nooraa 💗</h1>
+  <p>Welcome to this little corner of the internet that I made just for you. It’s not much, but it’s filled with all my love and a touch of Hello Kitty magic – just like you.</p>
+
+  <h2>Our Love Story Began On</h2>
+  <p>💘 <strong>17th July</strong> — the day my world got brighter, softer, and a whole lot more chaotic in the best way.</p>
+
+  <h2>Our Favorite Thing To Do</h2>
+  <p>Whether it's cuddling over a movie from miles apart or just hitting play at the same time – watching movies with you is my kind of perfect.</p>
+
+  <h2>Counting Down the Days Until I See You Again 🕰️</h2>
+  <p id="countdown"></p>
+
+  <h2>A Little Poem for You</h2>
+  <p>
+      In the chaos of days and distance wide,<br>
+      You showed up like a calm, sweet tide.<br>
+      Freaky, funny, soft and true,<br>
+      My world changed the day I found you.<br><br>
+
+      Your voice, my comfort, even when far,<br>
+      You shine brighter than every star.<br>
+      Noora, my favorite hello, hardest goodbye,<br>
+      Can’t wait till December, when you're nearby. 💖
+  </p>
+
+  <!-- Music Control -->
+  <audio id="bg-music" loop>
+    <source src="https://dl.sndup.net/jw54/Dildara%20-%20Ra.One.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+  </audio>
+  <button id="music-control">Play Music 🎶</button>
+
+  <script>
+    // Countdown to December
+    const targetDate = new Date("December 1, 2025 00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      if (distance < 0) {
+        clearInterval(interval);
+        countdown.innerHTML = "It's December! You're here! 💖";
+      } else {
+        countdown.innerHTML = `${days} days until I hug you! 🎁`;
+      }
+    }, 1000);
+
+    // Music control button
+    const music = document.getElementById('bg-music');
+    const controlBtn = document.getElementById('music-control');
+    let isPlaying = false;
+
+    controlBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        music.play();
+        controlBtn.textContent = "Pause Music ⏸️";
+      } else {
+        music.pause();
+        controlBtn.textContent = "Play Music 🎶";
+      }
+      isPlaying = !isPlaying;
+    });
+  </script>
+</body>
+</html>
